@@ -1,12 +1,14 @@
 // Importojme dependencies
 const express = require('express');
-const dotenv = require('dotenv').config();
-
 const {errorHandler}= require('./middlewares/errorMiddleware');
+const dotenv = require('dotenv').config();
+const connectDB = require('./connect/database');
 
-const port = process.env.PORT || 5000;
 
-//Inicializojme expreessin ne nje variabel app
+
+const port = process.env.PORT || 8000;
+
+connectDB();
 const app = express();
 
 app.use(express.json());
@@ -20,3 +22,4 @@ app.use(errorHandler);
 
 // Inicializojme pritesin e requesteve
 app.listen(port, () => console.log(`Server is running on port ${port}`))
+
